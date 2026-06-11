@@ -1,0 +1,97 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-slate-950 text-slate-100 antialiased selection:bg-indigo-500 selection:text-white;
+    font-family: 'Outfit', 'Inter', system-ui, -apple-system, sans-serif;
+  }
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-slate-950;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-800 rounded-full hover:bg-slate-700 transition-colors;
+}
+
+/* Glassmorphism utilities */
+.glass-panel {
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-card {
+  background: rgba(30, 41, 59, 0.35);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card:hover {
+  background: rgba(30, 41, 59, 0.55);
+  border-color: rgba(99, 102, 241, 0.3);
+  box-shadow: 0 10px 30px -10px rgba(99, 102, 241, 0.2);
+  transform: translateY(-2px);
+}
+
+/* Micro-animations */
+@keyframes pulse-subtle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.85; transform: scale(0.98); }
+}
+
+.animate-pulse-subtle {
+  animation: pulse-subtle 3s infinite ease-in-out;
+}
+
+/* Custom Markdown styling for preview */
+.markdown-preview h1 {
+  @apply text-xl md:text-2xl font-bold mt-4 mb-2 text-white border-b border-slate-800 pb-1;
+}
+.markdown-preview h2 {
+  @apply text-lg md:text-xl font-semibold mt-3 mb-2 text-slate-100;
+}
+.markdown-preview h3 {
+  @apply text-base md:text-lg font-semibold mt-2 mb-1 text-slate-200;
+}
+.markdown-preview p {
+  @apply mb-3 text-slate-300 leading-relaxed text-sm md:text-base;
+}
+.markdown-preview ul {
+  @apply list-disc pl-5 mb-3 space-y-1 text-slate-300 text-sm md:text-base;
+}
+.markdown-preview ol {
+  @apply list-decimal pl-5 mb-3 space-y-1 text-slate-300 text-sm md:text-base;
+}
+.markdown-preview code {
+  @apply bg-slate-900 text-indigo-300 px-1.5 py-0.5 rounded font-mono text-xs md:text-sm;
+}
+.markdown-preview pre {
+  @apply bg-slate-900 p-3 rounded-lg overflow-x-auto my-3 font-mono text-xs md:text-sm border border-slate-800;
+}
+.markdown-preview pre code {
+  @apply bg-transparent text-slate-300 p-0 rounded-none font-mono;
+}
+.markdown-preview blockquote {
+  @apply border-l-4 border-indigo-500 pl-4 italic my-3 text-slate-400;
+}
+.markdown-preview a {
+  @apply text-indigo-400 hover:text-indigo-300 underline;
+}
+.markdown-preview hr {
+  @apply border-slate-800 my-4;
+}
